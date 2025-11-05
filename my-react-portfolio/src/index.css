@@ -1,0 +1,414 @@
+@import "tailwindcss";
+.icon {
+  display: inline-block;
+  width: 45px;
+  height: 40px;
+  background-image: url('/ICON.jpg'); /* note the leading slash */
+  background-size: cover;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* Navigation styling */
+/* General Navbar Styling */
+/* NAVBAR BASE */
+.navbar {
+  background-color: #12012c;
+  color: white;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.75rem;
+  font-weight: bold;
+  gap: 0.5rem;
+}
+
+.logo-img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #d1d5db;
+}
+
+/* --- HAMBURGER ICON --- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  width: 30px;
+  height: 21px;
+  justify-content: space-between;
+}
+
+.hamburger span {
+  height: 3px;
+  width: 100%;
+  background: white;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Animation when active */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translateY(9px);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-9px);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+    z-index: 1100;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    background: #1a0033;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+    display: none;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+}
+
+
+
+/* Header Title Styling */
+h1 {
+    font-size: 35px;
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: white;
+    font-style: italic;
+}
+
+
+/*.................................. FOOTER CSS SECTION ..........................................*/
+.footerContainer {
+    background-color: rgba(27, 0, 122, 0.5);
+    color: white;
+    padding: 10px;
+    text-align: center;
+    padding-top: 20px; /* Adds padding at the top of the footer */
+}
+
+.footerContainer .socialIcons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.footerContainer p {
+    margin: 0;
+}
+
+.socialIcons a {
+    color: white;
+    margin: 0 5px;
+    font-size: 24px;
+}
+
+/* Media query for smaller screens */
+@media (max-width: 768px) {
+    .container-fluid {
+        flex-direction: column;
+    }
+
+    .image-container, .descriptions {
+        max-width: 100%;
+    }
+}
+@media (max-width: 600px) {
+    ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    li {
+        margin: 10px 0;
+    }
+}
+
+/*................................. PROJECTS CSS SECTION ..........................................*/
+.projects-section {
+  padding: 5rem 1rem;
+  background-color: #25035a;
+  color: #1f2937;
+}
+
+.projects-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.projects-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #d4c6eb;
+  margin-bottom: 1rem;
+}
+
+.projects-subtitle {
+  font-size: 1.1rem;
+  color: #d2d8e6;
+  margin-bottom: 3rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  background-color: #c9deff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.project-image {
+  width: 100%;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.project-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #6d28d9;
+  margin-bottom: 0.5rem;
+}
+
+.project-description {
+  color: #4b5563;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.project-link {
+  color: #6d28d9;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+  color: #4c1d95;
+}
+
+/*................................. HOMEPAGE CSS SECTION ..........................................*/
+.home-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #0a0014, #460583);
+  color: white;
+  padding: 0 1.25rem; /* same as px-5 */
+  font-size: 150%;
+}
+
+.home-logo {
+  width: 18rem; /* adjust to match w-75 */
+  height: 18rem; /* adjust to match h-75 */
+  border-radius: 9999px;
+  border: 2px solid white;
+   transition: transform 0.3s ease;
+}
+.home-logo:hover {
+  transform: scale(1.05);
+}
+
+.home-title {
+  font-size: 3rem; /* same as text-5xl */
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.home-text {
+  font-size: 1.3rem; /* same as text-lg */
+  max-width: 36rem; /* same as max-w-xl */
+  margin-bottom: 2rem;
+}
+
+.highlight {
+  font-weight: 600;
+}
+
+.home-button {
+  background-color: white;
+  color: #7e22ce; /* same as text-purple-700 */
+  padding: 0.75rem 1.5rem; /* px-6 py-3 */
+  border-radius: 9999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.home-button:hover {
+  background-color: #e5e7eb; /* gray-200 */
+}
+
+/*................................. ABOUT CSS SECTION ..........................................*/
+.about-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7rem;
+  padding: 5rem 2rem;
+  background-color: #1e0a3c;
+  color: #d1d5db;
+  flex-wrap: wrap; /* makes it responsive on smaller screens */
+}
+
+.about-container {
+  flex: 1;
+  max-width: 600px;
+  text-align: center;
+}
+
+.myPhoto {
+  width: 23rem;
+  height: 23rem;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.myPhoto:hover {
+  transform: scale(1.05);
+}
+
+.about-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #c4b5fd;
+  margin-bottom: 1rem;
+}
+
+.about-description {
+  font-size: 1.7rem;
+  margin-top: 1rem;
+  color: #cbd2dd;
+  line-height: 1.6;
+}
+
+
+/* skills section */
+.skills-section { 
+  background-color: #4c1d95; 
+  padding: 4rem 2rem;
+  color: white;
+  text-align: center;
+}
+
+/* title */
+.skills-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: #ffffff; 
+}
+
+/* skill list container */
+.skills-list {
+  list-style-type: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* skill item */
+.skills-list li {
+  background-color: #6d28d9; 
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.skills-list li:hover {
+  background-color: #7c3aed; 
+  transform: scale(1.05);
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-section {
+    padding: 3rem 1rem;
+  }
+  
+  .about-title {
+    font-size: 2rem;
+  }
+  
+  .about-content {
+    font-size: 1rem;
+  }
+}   
